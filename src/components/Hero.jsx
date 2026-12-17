@@ -80,8 +80,6 @@ export default function Hero() {
               <a
                 href={personalInfo.resumePdfUrl}
                 download="Ronit-Gupta-Resume.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-200 hover:text-white border border-zinc-800 font-medium text-sm transition-all"
               >
                 <FileText className="w-4 h-4 text-zinc-400" />

@@ -1,3 +1,5 @@
+import resumePdf from "../assets/Ronit-Gupta-Resume.pdf";
+
 export const personalInfo = {
   name: "Ronit Gupta",
   headline: "AI & Software Development Enthusiast",
@@ -9,7 +11,7 @@ export const personalInfo = {
   githubUrl: "https://github.com/ronitgupta0202-stack",
   linkedinName: "Ronit Gupta",
   linkedinUrl: "https://www.linkedin.com/in/ronit-gupta-121859333/",
-  resumePdfUrl: "/Ronit-Gupta-Resume.pdf",
+  resumePdfUrl: resumePdf,
   summary: "B.Tech Computer Science student at Mumbai University with hands-on experience through two internships in AI Content Curation and CAD & Web Development. Passionate about Software Development, AI, and continuously learning by participating in hackathons, Microsoft tech events, and industry workshops. Eager to apply problem-solving, web development, and AI skills to build impactful real-world solutions.",
   status: "Available for Software Engineering & AI Internships / Roles"
 };

@@ -93,8 +93,6 @@ export default function Navbar() {
           <a
             href={personalInfo.resumePdfUrl}
             download="Ronit-Gupta-Resume.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-zinc-100 hover:bg-white text-zinc-900 text-xs font-medium transition-all shadow-sm focus:outline-none"
           >
             <FileText className="w-3.5 h-3.5 text-zinc-800" />
@@ -107,8 +105,6 @@ export default function Navbar() {
           <a
             href={personalInfo.resumePdfUrl}
             download="Ronit-Gupta-Resume.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-200 text-xs font-medium min-h-[40px]"
             aria-label="Download Resume"
           >
@@ -156,8 +152,6 @@ export default function Navbar() {
             <a
               href={personalInfo.resumePdfUrl}
               download="Ronit-Gupta-Resume.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
               onClick={() => setMobileMenuOpen(false)}
               className="w-full flex items-center justify-center gap-2 py-3 rounded-lg bg-zinc-100 hover:bg-white text-zinc-900 font-medium text-xs tracking-wide transition-colors"
             >
