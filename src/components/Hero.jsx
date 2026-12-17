@@ -1,222 +1,184 @@
 import React from 'react';
-import { 
-  ArrowRight, 
-  FileText, 
-  Mail, 
-  Phone, 
-  MapPin, 
-  GraduationCap,
-  Briefcase,
-  Code2,
-  FolderGit2,
-  CheckCircle2
-} from 'lucide-react';
+import { ArrowRight, ChevronDown, Mail, Phone } from 'lucide-react';
 import SocialButton from './SocialButton';
 import { personalInfo } from '../data/resumeData';
+import profilePhoto from '../assets/ronit-profile.jpg';
 
 export default function Hero() {
   return (
-    <section 
-      id="home" 
-      className="relative pt-28 pb-16 sm:pt-36 sm:pb-24 md:pt-40 md:pb-28 bg-grid-subtle overflow-hidden"
+    <section
+      id="home"
+      className="relative pt-28 pb-16 sm:pt-36 sm:pb-20 lg:pt-36 lg:pb-0 min-h-[auto] lg:min-h-[760px] flex items-center overflow-hidden bg-[#1B1F24]"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 w-full relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
           
-          {/* Left Column - Intro & Actions */}
-          <div className="lg:col-span-7 flex flex-col space-y-6 text-left">
-            
-            {/* Status Pill */}
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300 text-xs font-mono w-fit max-w-full">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
-              <span className="truncate">Available for Software Engineering & AI Roles</span>
-            </div>
+          {/* Left Column - Signature Accent Bar, Display Heading, Intro & Blue Circular Scroll CTA */}
+          <div className="lg:col-span-5 flex flex-col items-start text-left lg:pb-16">
+            <div className="w-14 sm:w-16 h-[4px] bg-white mb-6 sm:mb-8" />
 
-            {/* Name & Headline */}
-            <div>
-              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-zinc-100 leading-tight">
-                Hi, I'm <span className="text-white">{personalInfo.name}</span>
-              </h1>
-              <p className="mt-2 text-lg sm:text-2xl font-medium text-zinc-400">
-                {personalInfo.headline}
-              </p>
-            </div>
+            <h1 className="font-display text-4xl sm:text-5xl xl:text-[56px] font-bold text-white leading-[1.08] tracking-[-0.025em]">
+              I'm Ronit, a Software &amp; AI Developer
+            </h1>
 
-            {/* Recruiter-focused summary */}
-            <p className="text-zinc-300 text-sm sm:text-base leading-relaxed max-w-2xl">
-              Computer Engineering student at University of Mumbai with hands-on experience through two internships in <span className="text-zinc-100 font-medium">AI Content Curation</span> and <span className="text-zinc-100 font-medium">CAD & Web Development</span>. Experienced in Python, Java, OpenCV, and Generative AI to build practical, production-ready software solutions.
+            <p className="mt-5 text-[#9BA4B0] text-sm sm:text-base leading-relaxed max-w-md">
+              Computer Engineering student at University of Mumbai with hands-on experience in AI Content Curation, CAD &amp; Web Development, Python, Java, and OpenCV.
             </p>
 
-            {/* Verified Meta Badges */}
-            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 text-xs font-mono text-zinc-400">
-              <div className="flex items-center gap-1.5 bg-zinc-900/90 px-3 py-1.5 rounded-lg border border-zinc-800">
-                <GraduationCap className="w-3.5 h-3.5 text-zinc-300 shrink-0" />
-                <span>BE Comp Engg • 2027</span>
-              </div>
-              <div className="flex items-center gap-1.5 bg-zinc-900/90 px-3 py-1.5 rounded-lg border border-zinc-800">
-                <MapPin className="w-3.5 h-3.5 text-zinc-300 shrink-0" />
-                <span>{personalInfo.location}</span>
-              </div>
-              <div className="flex items-center gap-1.5 bg-zinc-900/90 px-3 py-1.5 rounded-lg border border-zinc-800">
-                <Briefcase className="w-3.5 h-3.5 text-zinc-300 shrink-0" />
-                <span>2 Internships</span>
-              </div>
-              <div className="flex items-center gap-1.5 bg-zinc-900/90 px-3 py-1.5 rounded-lg border border-zinc-800">
-                <FolderGit2 className="w-3.5 h-3.5 text-zinc-300 shrink-0" />
-                <span>5 Projects</span>
-              </div>
-            </div>
-
-            {/* Action Buttons */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
+            {/* Primary Circular Blue Action + Direct Download Resume Link */}
+            <div className="mt-8 sm:mt-10 flex flex-wrap items-center gap-6 sm:gap-7">
               <a
-                href="#projects"
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-zinc-100 hover:bg-white text-zinc-950 font-medium text-sm transition-all shadow-sm"
+                href="#about"
+                aria-label="Scroll to About Me section"
+                className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#075FE4] hover:bg-[#146EF5] flex items-center justify-center text-white transition-all duration-200 hover:translate-y-0.5 shadow-lg shadow-[#075FE4]/25 shrink-0"
               >
-                <span>View Projects</span>
-                <ArrowRight className="w-4 h-4" />
+                <ChevronDown className="w-6 h-6 sm:w-7 sm:h-7 stroke-[2.2]" />
               </a>
 
               <a
                 href={personalInfo.resumePdfUrl}
                 download="Ronit-Gupta-Resume.pdf"
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-200 hover:text-white border border-zinc-800 font-medium text-sm transition-all"
+                className="dev-link-underline"
               >
-                <FileText className="w-4 h-4 text-zinc-400" />
                 <span>Download Resume</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </a>
+            </div>
+          </div>
+
+          {/* Center Column - Vertical Dark Studio Profile Frame matching Reference Composition */}
+          <div className="lg:col-span-4 flex justify-center lg:self-end">
+            <div className="relative w-full max-w-[330px] sm:max-w-[360px] lg:max-w-full rounded-t-3xl bg-[#232830] border-x border-t border-white/10 pt-8 pb-7 px-6 flex flex-col items-center text-center shadow-2xl">
+              
+              {/* Finalized Circular Profile Photo & Non-Overlapping Badge */}
+              <div className="relative mb-7">
+                <div className="relative w-40 h-40 sm:w-44 sm:h-44 rounded-full bg-[#1B1F24] border-2 border-white/15 overflow-hidden shadow-lg">
+                  <div
+                    className="absolute inset-0"
+                    style={{
+                      transform: 'translate(-4.1%, -27.06%) scale(1.55)',
+                      transformOrigin: 'center center',
+                    }}
+                  >
+                    <img
+                      src={profilePhoto}
+                      alt={`${personalInfo.name} portrait`}
+                      className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-auto max-w-none select-none"
+                      loading="eager"
+                      decoding="async"
+                    />
+                  </div>
+                </div>
+                <div className="absolute -bottom-2.5 left-1/2 -translate-x-1/2 whitespace-nowrap">
+                  <span className="px-3 py-1 rounded-full bg-[#075FE4] text-white font-mono text-[10px] font-semibold tracking-wider uppercase shadow-md border border-[#1B1F24]">
+                    BE Comp Engg
+                  </span>
+                </div>
+              </div>
+
+              <h2 className="font-display text-xl font-bold text-white tracking-tight">
+                {personalInfo.name}
+              </h2>
+              <p className="text-xs font-medium text-[#9BA4B0] mt-1">
+                {personalInfo.subtext}
+              </p>
+
+              {/* Key Verified Facts Row */}
+              <div className="w-full grid grid-cols-3 gap-2 mt-6 pt-5 border-t border-white/10 text-center">
+                <div>
+                  <span className="block font-display text-lg font-bold text-white">2027</span>
+                  <span className="block text-[10px] font-mono uppercase tracking-wider text-[#9BA4B0]">Graduating</span>
+                </div>
+                <div className="border-x border-white/10">
+                  <span className="block font-display text-lg font-bold text-white">2</span>
+                  <span className="block text-[10px] font-mono uppercase tracking-wider text-[#9BA4B0]">Internships</span>
+                </div>
+                <div>
+                  <span className="block font-display text-lg font-bold text-white">5</span>
+                  <span className="block text-[10px] font-mono uppercase tracking-wider text-[#9BA4B0]">Projects</span>
+                </div>
+              </div>
+
+              <p className="mt-5 text-[11px] font-mono text-[#9BA4B0]">
+                {personalInfo.location} &bull; Open for Roles
+              </p>
+            </div>
+          </div>
+
+          {/* Right Column - Exact Reference Editorial Sidebar (About Me, My Work, Follow Me) */}
+          <div className="lg:col-span-3 flex flex-col text-left lg:pb-14">
+            
+            {/* About Me Block */}
+            <div>
+              <h2 className="text-xs font-bold uppercase tracking-[0.14em] text-white mb-2.5">
+                About Me
+              </h2>
+              <p className="text-sm text-[#9BA4B0] leading-relaxed mb-4">
+                B.Tech Computer Engineering student passionate about Software Development, Generative AI, and building practical applications.
+              </p>
+              <a href="#about" className="dev-link-underline">
+                <span>Learn More</span>
+                <ArrowRight className="w-3.5 h-3.5" />
               </a>
             </div>
 
-            {/* Social Links & Quick Contact */}
-            <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-zinc-800/80">
-              <div className="flex items-center gap-2">
-                <SocialButton 
-                  type="github" 
-                  url={personalInfo.githubUrl} 
-                  className="p-2.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-400 hover:text-zinc-100 transition-colors inline-flex items-center justify-center"
+            <div className="border-t border-white/10 my-6 sm:my-7" />
+
+            {/* My Work Block */}
+            <div>
+              <h2 className="text-xs font-bold uppercase tracking-[0.14em] text-white mb-2.5">
+                My Work
+              </h2>
+              <p className="text-sm text-[#9BA4B0] leading-relaxed mb-4">
+                Explore real-world builds spanning RevunivoAI, OpenCV face detection, EcoBatch AI, and Java OOP systems.
+              </p>
+              <a href="#projects" className="dev-link-underline">
+                <span>Browse Portfolio</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </a>
+            </div>
+
+            <div className="border-t border-white/10 my-6 sm:my-7" />
+
+            {/* Follow Me Icon Row */}
+            <div>
+              <h2 className="text-xs font-bold uppercase tracking-[0.14em] text-white mb-3.5">
+                Follow Me
+              </h2>
+              <div className="flex items-center gap-5">
+                <SocialButton
+                  type="github"
+                  url={personalInfo.githubUrl}
+                  iconOnly
+                  iconClassName="w-[18px] h-[18px] shrink-0"
+                  className="text-white/85 hover:text-[#075FE4] transition-colors inline-flex items-center justify-center"
                 />
-                <SocialButton 
-                  type="linkedin" 
-                  url={personalInfo.linkedinUrl} 
-                  className="p-2.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-400 hover:text-zinc-100 transition-colors inline-flex items-center justify-center"
+                <SocialButton
+                  type="linkedin"
+                  url={personalInfo.linkedinUrl}
+                  iconOnly
+                  iconClassName="w-[18px] h-[18px] shrink-0"
+                  className="text-white/85 hover:text-[#075FE4] transition-colors inline-flex items-center justify-center"
                 />
                 <a
                   href={`mailto:${personalInfo.email}`}
-                  className="p-2.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-400 hover:text-zinc-100 transition-colors"
+                  className="text-white/85 hover:text-[#075FE4] transition-colors inline-flex items-center justify-center"
                   title={`Email: ${personalInfo.email}`}
                   aria-label="Send email"
                 >
-                  <Mail className="w-4 h-4" />
+                  <Mail className="w-[18px] h-[18px]" />
                 </a>
                 <a
                   href={`tel:${personalInfo.phone}`}
-                  className="p-2.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-400 hover:text-zinc-100 transition-colors"
-                  title={`Call: ${personalInfo.phone}`}
+                  className="text-white/85 hover:text-[#075FE4] transition-colors inline-flex items-center justify-center"
+                  title={`Call: +91 ${personalInfo.phone}`}
                   aria-label="Call phone"
                 >
-                  <Phone className="w-4 h-4" />
+                  <Phone className="w-[18px] h-[18px]" />
                 </a>
               </div>
-              <span className="text-xs font-mono text-zinc-400">
-                {personalInfo.email}
-              </span>
             </div>
 
-          </div>
-
-          {/* Right Column - High-Signal Developer Snapshot Card */}
-          <div className="lg:col-span-5 w-full">
-            <div className="surface-card rounded-xl p-5 sm:p-6 shadow-xl text-left space-y-5">
-              
-              {/* Card Header */}
-              <div className="flex items-center justify-between pb-3.5 border-b border-zinc-800">
-                <div className="flex items-center gap-2">
-                  <Code2 className="w-4 h-4 text-zinc-300" />
-                  <span className="font-mono text-xs font-semibold text-zinc-200 tracking-wider uppercase">
-                    Developer Snapshot
-                  </span>
-                </div>
-                <div className="flex items-center gap-1.5 text-[11px] font-mono text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                  <span>Verified Track</span>
-                </div>
-              </div>
-
-              {/* Education / University Snapshot */}
-              <div>
-                <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-400 block mb-1">
-                  Academic Foundation
-                </span>
-                <p className="text-sm font-semibold text-zinc-100">
-                  University of Mumbai
-                </p>
-                <p className="text-xs text-zinc-400">
-                  Bachelor of Engineering (BE) in Computer Engineering • 2023–2027
-                </p>
-              </div>
-
-              {/* Core Technical Stack */}
-              <div>
-                <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-400 block mb-2">
-                  Core Technologies
-                </span>
-                <div className="flex flex-wrap gap-1.5">
-                  {['Python', 'Java', 'JavaScript', 'Generative AI', 'OpenCV', 'HTML5 / CSS3', 'Git'].map((tech) => (
-                    <span
-                      key={tech}
-                      className="px-2.5 py-1 rounded bg-zinc-900 border border-zinc-800 text-xs font-mono text-zinc-300"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              {/* Work Experience Quick List */}
-              <div className="pt-3 border-t border-zinc-800">
-                <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-400 block mb-2">
-                  Recent Work History
-                </span>
-                <div className="space-y-2">
-                  <div className="flex items-start justify-between gap-2 text-xs">
-                    <div>
-                      <p className="font-medium text-zinc-200">CAD & Web Development Intern</p>
-                      <p className="text-zinc-400">Engineering Solutions</p>
-                    </div>
-                    <span className="font-mono text-[11px] text-zinc-400 shrink-0">Feb 2026</span>
-                  </div>
-                  <div className="flex items-start justify-between gap-2 text-xs">
-                    <div>
-                      <p className="font-medium text-zinc-200">AI Content Curator Intern</p>
-                      <p className="text-zinc-400">Nextleap</p>
-                    </div>
-                    <span className="font-mono text-[11px] text-zinc-400 shrink-0">Jun 2025</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Key Implementations Summary */}
-              <div className="pt-3 border-t border-zinc-800">
-                <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-400 block mb-2">
-                  Featured Solutions
-                </span>
-                <div className="space-y-1.5 text-xs text-zinc-300">
-                  <div className="flex items-center gap-2">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-zinc-400 shrink-0" />
-                    <span className="truncate"><strong className="text-zinc-200">EcoBatch AI:</strong> Batch Optimization Platform</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-zinc-400 shrink-0" />
-                    <span className="truncate"><strong className="text-zinc-200">Attendance System:</strong> OpenCV Face Detection</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-zinc-400 shrink-0" />
-                    <span className="truncate"><strong className="text-zinc-200">RevunivoAI:</strong> Google Review Generator</span>
-                  </div>
-                </div>
-              </div>
-
-            </div>
           </div>
 
         </div>

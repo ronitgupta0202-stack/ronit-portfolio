@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, FileText } from 'lucide-react';
+import { Code2, FileText, X } from 'lucide-react';
 import { personalInfo } from '../data/resumeData';
 
 const navItems = [
@@ -19,10 +19,10 @@ export default function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
+      setScrolled(window.scrollY > 24);
 
       const sections = navItems.map(item => item.href.substring(1));
-      const scrollPosition = window.scrollY + 120;
+      const scrollPosition = window.scrollY + 130;
 
       for (let i = sections.length - 1; i >= 0; i--) {
         const section = document.getElementById(sections[i]);
@@ -38,96 +38,93 @@ export default function Navbar() {
   }, []);
 
   return (
-    <header 
+    <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 ${
-        scrolled 
-          ? 'bg-zinc-950/90 backdrop-blur-md border-b border-zinc-800/80 shadow-md shadow-black/20 py-3' 
-          : 'bg-zinc-950/60 backdrop-blur-sm border-b border-transparent py-4 sm:py-5'
+        scrolled
+          ? 'bg-[#1B1F24]/95 backdrop-blur-md border-b border-white/10 py-4'
+          : 'bg-transparent py-6'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 flex items-center justify-between gap-4">
         
-        {/* Brand Logo & Identifier */}
-        <a 
-          href="#home" 
-          className="flex items-center gap-2.5 sm:gap-3 group focus:outline-none"
+        {/* Reference-style Brand Mark: Blue </> Icon + Bold White Name */}
+        <a
+          href="#home"
+          className="inline-flex items-center gap-2.5 group focus:outline-none shrink-0"
         >
-          <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-zinc-900 border border-zinc-700/80 group-hover:border-zinc-500 flex items-center justify-center text-zinc-100 font-mono font-semibold text-xs sm:text-sm transition-colors shrink-0">
-            RG
-          </div>
-          <div className="flex flex-col">
-            <span className="font-semibold text-zinc-100 text-sm sm:text-base tracking-tight group-hover:text-white transition-colors">
-              {personalInfo.name}
-            </span>
-            <span className="text-[10px] sm:text-[11px] font-mono text-zinc-400 tracking-wider uppercase">
-              Developer Portfolio
-            </span>
-          </div>
+          <Code2 className="w-6 h-6 text-[#075FE4] group-hover:text-[#1A73F8] transition-colors stroke-[2.25]" />
+          <span className="font-display font-bold text-white text-lg sm:text-xl tracking-tight">
+            {personalInfo.name}
+          </span>
         </a>
 
-        {/* Desktop Nav Items */}
-        <nav 
-          aria-label="Main navigation" 
-          className="hidden md:flex items-center gap-1 bg-zinc-900/70 p-1 rounded-full border border-zinc-800"
-        >
-          {navItems.map((item) => {
-            const isActive = activeSection === item.href.substring(1);
-            return (
-              <a
-                key={item.label}
-                href={item.href}
-                className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${
-                  isActive
-                    ? 'bg-zinc-800 text-zinc-100 shadow-sm'
-                    : 'text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800/40'
-                }`}
-              >
-                {item.label}
-              </a>
-            );
-          })}
-        </nav>
+        {/* Desktop Navigation Links + Resume Action */}
+        <div className="hidden lg:flex items-center gap-7">
+          <nav aria-label="Main navigation" className="flex items-center gap-6">
+            {navItems.map((item) => {
+              const isActive = activeSection === item.href.substring(1);
+              return (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  className={`text-sm font-medium transition-colors ${
+                    isActive
+                      ? 'text-white'
+                      : 'text-[#B4BCC6] hover:text-white'
+                  }`}
+                >
+                  {item.label}
+                </a>
+              );
+            })}
+          </nav>
 
-        {/* Desktop Action Links */}
-        <div className="hidden md:flex items-center gap-3">
           <a
             href={personalInfo.resumePdfUrl}
             download="Ronit-Gupta-Resume.pdf"
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-zinc-100 hover:bg-white text-zinc-900 text-xs font-medium transition-all shadow-sm focus:outline-none"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#075FE4] hover:bg-[#146EF5] text-white text-xs font-semibold tracking-wide transition-colors shrink-0"
           >
-            <FileText className="w-3.5 h-3.5 text-zinc-800" />
-            <span>Resume</span>
+            <FileText className="w-3.5 h-3.5" />
+            <span>Download Resume</span>
           </a>
         </div>
 
-        {/* Mobile Header Buttons */}
-        <div className="flex md:hidden items-center gap-2">
+        {/* Tablet & Mobile Controls */}
+        <div className="flex lg:hidden items-center gap-3">
           <a
             href={personalInfo.resumePdfUrl}
             download="Ronit-Gupta-Resume.pdf"
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-200 text-xs font-medium min-h-[40px]"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#075FE4] hover:bg-[#146EF5] text-white text-xs font-semibold transition-colors min-h-[40px]"
             aria-label="Download Resume"
           >
-            <FileText className="w-3.5 h-3.5 text-zinc-300" />
-            <span className="font-mono text-[11px]">Resume</span>
+            <FileText className="w-3.5 h-3.5 shrink-0" />
+            <span>Resume</span>
           </a>
-          
+
+          {/* Minimal 2-line hamburger toggle matching reference image */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-2 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white focus:outline-none min-h-[40px] min-w-[40px] flex items-center justify-center transition-colors"
-            aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+            className="p-2 text-white hover:text-[#B4BCC6] focus:outline-none min-h-[40px] min-w-[40px] flex items-center justify-center transition-colors cursor-pointer"
+            aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={mobileMenuOpen}
           >
-            {mobileMenuOpen ? <X className="w-5 h-5 text-zinc-100" /> : <Menu className="w-5 h-5" />}
+            {mobileMenuOpen ? (
+              <X className="w-6 h-6" />
+            ) : (
+              <span className="flex flex-col gap-[6px] w-6" aria-hidden="true">
+                <span className="w-full h-[2px] bg-white rounded-full block" />
+                <span className="w-full h-[2px] bg-white rounded-full block" />
+              </span>
+            )}
           </button>
         </div>
 
       </div>
 
-      {/* Mobile Menu Drawer */}
+      {/* Mobile & Tablet Navigation Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-zinc-950/98 border-b border-zinc-800 px-4 pt-3 pb-6 mt-3 space-y-3 shadow-2xl">
-          <div className="flex flex-col space-y-1">
+        <div className="lg:hidden bg-[#1B1F24]/98 backdrop-blur-lg border-b border-white/10 px-5 sm:px-8 pt-3 pb-6 mt-3 shadow-2xl">
+          <nav aria-label="Mobile navigation" className="flex flex-col space-y-1">
             {navItems.map((item) => {
               const isActive = activeSection === item.href.substring(1);
               return (
@@ -135,27 +132,27 @@ export default function Navbar() {
                   key={item.label}
                   href={item.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className={`px-4 py-2.5 rounded-lg text-sm font-medium transition-colors flex items-center justify-between ${
+                  className={`px-3 py-3 rounded-lg text-sm font-medium transition-colors flex items-center justify-between ${
                     isActive
-                      ? 'bg-zinc-800 text-zinc-100 border border-zinc-700/60'
-                      : 'text-zinc-300 hover:bg-zinc-900 hover:text-white'
+                      ? 'bg-[#232830] text-white'
+                      : 'text-[#B4BCC6] hover:bg-[#232830]/60 hover:text-white'
                   }`}
                 >
                   <span>{item.label}</span>
-                  {isActive && <span className="w-1.5 h-1.5 rounded-full bg-zinc-300" />}
+                  {isActive && <span className="w-1.5 h-1.5 rounded-full bg-[#075FE4]" />}
                 </a>
               );
             })}
-          </div>
+          </nav>
 
-          <div className="pt-3 border-t border-zinc-800">
+          <div className="pt-4 mt-3 border-t border-white/10">
             <a
               href={personalInfo.resumePdfUrl}
               download="Ronit-Gupta-Resume.pdf"
               onClick={() => setMobileMenuOpen(false)}
-              className="w-full flex items-center justify-center gap-2 py-3 rounded-lg bg-zinc-100 hover:bg-white text-zinc-900 font-medium text-xs tracking-wide transition-colors"
+              className="w-full flex items-center justify-center gap-2 py-3 rounded-full bg-[#075FE4] hover:bg-[#146EF5] text-white font-semibold text-xs tracking-wide transition-colors"
             >
-              <FileText className="w-4 h-4 text-zinc-800" />
+              <FileText className="w-4 h-4" />
               <span>Download Resume PDF</span>
             </a>
           </div>
