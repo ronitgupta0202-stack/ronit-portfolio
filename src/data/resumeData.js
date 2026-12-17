@@ -9,7 +9,7 @@ export const personalInfo = {
   githubUrl: "https://github.com/ronitgupta0202-stack",
   linkedinName: "Ronit Gupta",
   linkedinUrl: "https://www.linkedin.com/in/ronit-gupta-121859333/",
-  resumePdfUrl: "/resume.pdf",
+  resumePdfUrl: "/Ronit-Gupta-Resume.pdf",
   summary: "B.Tech Computer Science student at Mumbai University with hands-on experience through two internships in AI Content Curation and CAD & Web Development. Passionate about Software Development, AI, and continuously learning by participating in hackathons, Microsoft tech events, and industry workshops. Eager to apply problem-solving, web development, and AI skills to build impactful real-world solutions.",
   status: "Available for Software Engineering & AI Internships / Roles"
 };
@@ -60,19 +60,19 @@ export const experience = [
 
 export const projects = [
   {
-    id: "ecobatch-ai",
-    title: "EcoBatch AI",
-    tagline: "AI-Based Batch Optimization Platform",
-    description: "An intelligent platform engineered for batch process optimization in industrial and manufacturing workflows. It processes user input data to generate optimized resource usage schedules, directly minimizing raw material waste and operational overhead while advocating sustainable manufacturing.",
-    techStack: ["Python", "Generative AI", "HTML5", "CSS3", "JavaScript"],
+    id: "revunivo-ai",
+    title: "RevunivoAI",
+    tagline: "AI-Powered Google Review Generator",
+    description: "An AI-powered platform developed to generate personalized Google reviews for businesses. Integrates NFC cards and QR codes for seamless customer access, generates natural review drafts based on selected services and keywords, and features an admin dashboard for business profiles.",
+    techStack: ["Generative AI", "HTML5", "CSS3", "JavaScript", "NFC & QR"],
     keyFeatures: [
-      "Analyzes user-provided data parameters to generate highly efficient processing solutions.",
-      "Optimizes resource utilization to significantly reduce material waste and operational costs.",
-      "Promotes eco-friendly, energy-efficient, and sustainable manufacturing practices.",
-      "Designed specifically to improve output efficiency while minimizing carbon and environmental footprint."
+      "Developed an AI-powered platform to generate personalized Google reviews for businesses.",
+      "Integrated NFC cards and QR codes for seamless customer access.",
+      "Generates natural review drafts based on customer-selected services and keywords.",
+      "Built an admin dashboard to manage business profiles and review generation."
     ],
-    githubUrl: "https://github.com/ronitgupta0202-stack/eco-batch-ai",
-    badge: "AI & Sustainability"
+    githubUrl: import.meta.env.VITE_REVUNIVO_REPO_URL || "",
+    badge: "AI Platform"
   },
   {
     id: "attendance-face-detection",
@@ -88,6 +88,21 @@ export const projects = [
     ],
     githubUrl: import.meta.env.VITE_ATTENDANCE_REPO_URL || "",
     badge: "Computer Vision"
+  },
+  {
+    id: "ecobatch-ai",
+    title: "EcoBatch AI",
+    tagline: "AI-Based Batch Optimization Platform",
+    description: "An intelligent platform engineered for batch process optimization in industrial and manufacturing workflows. It processes user input data to generate optimized resource usage schedules, directly minimizing raw material waste and operational overhead while advocating sustainable manufacturing.",
+    techStack: ["Python", "Generative AI", "HTML5", "CSS3", "JavaScript"],
+    keyFeatures: [
+      "Analyzes user-provided data parameters to generate highly efficient processing solutions.",
+      "Optimizes resource utilization to significantly reduce material waste and operational costs.",
+      "Promotes eco-friendly, energy-efficient, and sustainable manufacturing practices.",
+      "Designed specifically to improve output efficiency while minimizing carbon and environmental footprint."
+    ],
+    githubUrl: "https://github.com/ronitgupta0202-stack/eco-batch-ai",
+    badge: "AI & Sustainability"
   },
   {
     id: "cinema-ticket-booking",
@@ -118,21 +133,6 @@ export const projects = [
     ],
     githubUrl: "https://github.com/ronitgupta0202-stack/Industrial-Approval-Workflow-tool",
     badge: "Hackathon Project"
-  },
-  {
-    id: "revunivo-ai",
-    title: "RevunivoAI",
-    tagline: "AI-Powered Google Review Generator",
-    description: "An AI-powered platform developed to generate personalized Google reviews for businesses. Integrates NFC cards and QR codes for seamless customer access, generates natural review drafts based on selected services and keywords, and features an admin dashboard for business profiles.",
-    techStack: ["Generative AI", "HTML5", "CSS3", "JavaScript", "NFC & QR"],
-    keyFeatures: [
-      "Developed an AI-powered platform to generate personalized Google reviews for businesses.",
-      "Integrated NFC cards and QR codes for seamless customer access.",
-      "Generates natural review drafts based on customer-selected services and keywords.",
-      "Built an admin dashboard to manage business profiles and review generation."
-    ],
-    githubUrl: import.meta.env.VITE_REVUNIVO_REPO_URL || "",
-    badge: "AI Platform"
   }
 ];
 

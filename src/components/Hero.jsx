@@ -78,7 +78,7 @@ export default function Hero() {
               </a>
 
               <a
-                href="/resume.pdf"
+                href={personalInfo.resumePdfUrl}
                 download="Ronit-Gupta-Resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"

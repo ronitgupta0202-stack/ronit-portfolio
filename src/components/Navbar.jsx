@@ -91,7 +91,7 @@ export default function Navbar() {
         {/* Desktop Action Links */}
         <div className="hidden md:flex items-center gap-3">
           <a
-            href="/resume.pdf"
+            href={personalInfo.resumePdfUrl}
             download="Ronit-Gupta-Resume.pdf"
             target="_blank"
             rel="noopener noreferrer"
@@ -105,7 +105,7 @@ export default function Navbar() {
         {/* Mobile Header Buttons */}
         <div className="flex md:hidden items-center gap-2">
           <a
-            href="/resume.pdf"
+            href={personalInfo.resumePdfUrl}
             download="Ronit-Gupta-Resume.pdf"
             target="_blank"
             rel="noopener noreferrer"
@@ -154,7 +154,7 @@ export default function Navbar() {
 
           <div className="pt-3 border-t border-zinc-800">
             <a
-              href="/resume.pdf"
+              href={personalInfo.resumePdfUrl}
               download="Ronit-Gupta-Resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
